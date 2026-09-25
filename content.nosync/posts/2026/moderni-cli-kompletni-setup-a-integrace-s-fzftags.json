@@ -1,0 +1,490 @@
+{
+  "slug": "moderni-cli-kompletni-setup-a-integrace-s-fzftags",
+  "title": "Moderní CLI: kompletní setup a integrace s fzftags:",
+  "date": "2026-09-25T16:05:54+02:00",
+  "created_at": "2026-09-25T16:05:45+02:00",
+  "state": "published",
+  "tags": [
+    "cli",
+    "rust",
+    "tipy",
+    "arch",
+    "zsh",
+    "fzf"
+  ],
+  "content": [
+    {
+      "type": "image",
+      "media": [
+        {
+          "url": "01.png",
+          "width": 1200,
+          "height": 630
+        }
+      ],
+      "alt_text": "fzf preview s bat"
+    },
+    {
+      "type": "text",
+      "text": "V předchozích dílech jsme si prošli eza, bat, fd a ripgrep. Každý zvlášť je fajn, ale síla přichází, když je propojíš. V tomhle díle si ukážeme kompletní setup, aliasy a integraci s fzf – tou pravou třešničkou.",
+      "formatting": [
+        {
+          "type": "code",
+          "start": 36,
+          "end": 39
+        },
+        {
+          "type": "code",
+          "start": 41,
+          "end": 44
+        },
+        {
+          "type": "code",
+          "start": 46,
+          "end": 48
+        },
+        {
+          "type": "code",
+          "start": 51,
+          "end": 58
+        },
+        {
+          "type": "code",
+          "start": 182,
+          "end": 185
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "subtype": "heading2",
+      "text": "Instalace celé sady"
+    },
+    {
+      "type": "code",
+      "text": "sudo pacman -S eza bat fd ripgrep fzf",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "text": "Bonusově doporučuji:"
+    },
+    {
+      "type": "code",
+      "text": "sudo pacman -S ttf-jetbrains-mono-nerd    # font s ikonami pro eza\nsudo pacman -S zoxide                      # náhrada cd (bonus)\nsudo pacman -S starship                    # moderní prompt (bonus)",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "subtype": "heading2",
+      "text": "Aliasy do ~/.zshrc"
+    },
+    {
+      "type": "text",
+      "text": "Zkopíruj celý blok:"
+    },
+    {
+      "type": "code",
+      "text": "# ===== Moderní CLI aliasy =====\n\n# eza (ls)\nalias ls='eza --icons --group-directories-first'\nalias ll='eza -la --icons --git --group-directories-first'\nalias la='eza -a --icons --group-directories-first'\nalias lt='eza --tree --level=2 --icons'\nalias llt='eza -la --tree --level=2 --icons --git'\n\n# bat (cat)\nalias cat='bat --paging=never'\nalias catp='bat'\n\n# fd (find)\nalias find='fd'\n\n# ripgrep (grep)\nalias grep='rg'\n\n# pomůcky\nalias diff='diff --color=auto'",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "text": "Aplikuj:"
+    },
+    {
+      "type": "code",
+      "text": "source ~/.zshrc",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "subtype": "heading2",
+      "text": "Environment proměnné"
+    },
+    {
+      "type": "text",
+      "text": "Přidej na začátek ~/.zshrc:",
+      "formatting": [
+        {
+          "type": "code",
+          "start": 18,
+          "end": 26
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "text": "# ===== ENV pro moderní CLI =====\n\n# man stránky přes bat\nexport MANPAGER=\"sh -c 'col -bx | bat -l man -p'\"\nexport MANROFFOPT=\"-c\"\n\n# ripgrep config\nexport RIPGREP_CONFIG_PATH=~/.config/ripgrep/config\n\n# bat téma (pokud používáš catppuccin nebo jiné)\nexport BAT_THEME=\"Catppuccin Mocha\"",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "subtype": "heading2",
+      "text": "fzf – integrace se vším"
+    },
+    {
+      "type": "text",
+      "text": "fzf (fuzzy finder) je nástroj, který sám o sobě nedělá nic, ale spojený s ostatními je magie.",
+      "formatting": [
+        {
+          "type": "code",
+          "start": 0,
+          "end": 3
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "subtype": "heading3",
+      "text": "Základní setup fzf"
+    },
+    {
+      "type": "code",
+      "text": "# aktivace v zsh\nsource /usr/share/fzf/completion.zsh\nsource /usr/share/fzf/key-bindings.zsh",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "text": "Klávesové zkratky, které teď fungují:"
+    },
+    {
+      "type": "list",
+      "style": "ul",
+      "items": [
+        {
+          "text": "Ctrl+R – interaktivní procházení historie příkazů",
+          "formatting": [
+            {
+              "type": "bold",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        },
+        {
+          "text": "Ctrl+T – vložit soubor do aktuálního příkazu",
+          "formatting": [
+            {
+              "type": "bold",
+              "start": 0,
+              "end": 6
+            }
+          ]
+        },
+        {
+          "text": "Alt+C – interaktivní cd",
+          "formatting": [
+            {
+              "type": "bold",
+              "start": 0,
+              "end": 5
+            },
+            {
+              "type": "code",
+              "start": 21,
+              "end": 23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "subtype": "heading3",
+      "text": "fzf s fd (Ctrl+T a Alt+C)"
+    },
+    {
+      "type": "text",
+      "text": "Aby fzf používal fd místo pomalého find:",
+      "formatting": [
+        {
+          "type": "code",
+          "start": 4,
+          "end": 7
+        },
+        {
+          "type": "code",
+          "start": 17,
+          "end": 19
+        },
+        {
+          "type": "code",
+          "start": 35,
+          "end": 39
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "text": "# do ~/.zshrc\nexport FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'\nexport FZF_CTRL_T_COMMAND=\"$FZF_DEFAULT_COMMAND\"\nexport FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "subtype": "heading3",
+      "text": "fzf s bat pro preview"
+    },
+    {
+      "type": "code",
+      "text": "export FZF_CTRL_T_OPTS=\"--preview 'bat --color=always --style=numbers --line-range=:500 {}'\"\nexport FZF_ALT_C_OPTS=\"--preview 'eza --tree --icons --level=2 {}'\"",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "text": "Teď při Ctrl+T vidíš obsah souboru vpravo, při Alt+C stromový výpis složky.",
+      "formatting": [
+        {
+          "type": "bold",
+          "start": 8,
+          "end": 14
+        },
+        {
+          "type": "bold",
+          "start": 47,
+          "end": 52
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "subtype": "heading2",
+      "text": "Killer combos"
+    },
+    {
+      "type": "text",
+      "subtype": "heading3",
+      "text": "Otevři soubor ve VSCodium fuzzy výběrem"
+    },
+    {
+      "type": "code",
+      "text": "alias fv='codium $(fzf --preview \"bat --color=always {}\")'",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "subtype": "heading3",
+      "text": "Grep + fzf + náhled"
+    },
+    {
+      "type": "code",
+      "text": "frg() {\n  local match\n  match=$(rg --line-number --no-heading --color=always \"$@\" \\\n    | fzf --ansi --delimiter=: \\\n          --preview 'bat --color=always {1} --highlight-line {2}' \\\n          --preview-window '+{2}-/2')\n  [ -n \"$match\" ] && echo \"$match\" | awk -F: '{print $1 \" +\" $2}' | xargs -o vim\n}",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "text": "Použití: frg TODO – vyhledá TODO ve všech souborech, ukáže preview, po Enteru otevře ve vim na správném řádku.",
+      "formatting": [
+        {
+          "type": "code",
+          "start": 9,
+          "end": 17
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "subtype": "heading3",
+      "text": "Rychlý přechod do gitového projektu"
+    },
+    {
+      "type": "code",
+      "text": "alias proj='cd $(fd -t d -H \"^\\.git$\" ~/projekty | xargs dirname | fzf)'",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "subtype": "heading2",
+      "text": "zoxide – bonus (náhrada cd)"
+    },
+    {
+      "type": "text",
+      "text": "zoxide si pamatuje, kam chodíš, a nabízí zkrácené cesty:",
+      "formatting": [
+        {
+          "type": "code",
+          "start": 0,
+          "end": 6
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "text": "sudo pacman -S zoxide\n\n# aktivace v ~/.zshrc\neval \"$(zoxide init zsh)\"",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "text": "Použití:"
+    },
+    {
+      "type": "code",
+      "text": "z projekty              # cd tam, kam si pamatuje\nz arch                  # ~/git_archlinuxcz/...\nzi                      # interaktivní výběr z historie",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "subtype": "heading2",
+      "text": "Kompletní ~/.zshrc snippet"
+    },
+    {
+      "type": "text",
+      "text": "Můj setup, který můžeš rovnou zkopírovat:"
+    },
+    {
+      "type": "code",
+      "text": "# ===== Moderní CLI: kompletní setup =====\n\n# --- Environment ---\nexport MANPAGER=\"sh -c 'col -bx | bat -l man -p'\"\nexport MANROFFOPT=\"-c\"\nexport BAT_THEME=\"Catppuccin Mocha\"\nexport RIPGREP_CONFIG_PATH=~/.config/ripgrep/config\n\n# --- fzf ---\nsource /usr/share/fzf/completion.zsh\nsource /usr/share/fzf/key-bindings.zsh\n\nexport FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'\nexport FZF_CTRL_T_COMMAND=\"$FZF_DEFAULT_COMMAND\"\nexport FZF_ALT_C_COMMAND='fd --type d --hidden --follow --exclude .git'\nexport FZF_CTRL_T_OPTS=\"--preview 'bat --color=always --style=numbers --line-range=:500 {}'\"\nexport FZF_ALT_C_OPTS=\"--preview 'eza --tree --icons --level=2 {}'\"\nexport FZF_DEFAULT_OPTS=\"--height 40% --layout=reverse --border\"\n\n# --- Aliasy ---\nalias ls='eza --icons --group-directories-first'\nalias ll='eza -la --icons --git --group-directories-first'\nalias la='eza -a --icons --group-directories-first'\nalias lt='eza --tree --level=2 --icons'\nalias llt='eza -la --tree --level=2 --icons --git'\nalias cat='bat --paging=never'\nalias catp='bat'\nalias find='fd'\nalias grep='rg'\nalias diff='diff --color=auto'\n\n# --- zoxide (bonus) ---\neval \"$(zoxide init zsh)\"\n\n# --- Funkce ---\nfrg() {\n  local match\n  match=$(rg --line-number --no-heading --color=always \"$@\" \\\n    | fzf --ansi --delimiter=: \\\n          --preview 'bat --color=always {1} --highlight-line {2}' \\\n          --preview-window '+{2}-/2')\n  [ -n \"$match\" ] && echo \"$match\" | awk -F: '{print $1 \" +\" $2}' | xargs -o vim\n}",
+      "lang": "bash"
+    },
+    {
+      "type": "text",
+      "subtype": "heading2",
+      "text": "Trilium poznámka na závěr"
+    },
+    {
+      "type": "text",
+      "text": "Hoď si celou tuhle konfiguraci do jedné poznámky v Trilium Notes. Když přejdeš na nový stroj nebo reinstaluješ Arch, máš to po ruce jedním copy-paste."
+    },
+    {
+      "type": "text",
+      "text": "Alternativa je chezmoi pro správu dotfiles přes git – ten si zaslouží samostatný článek.",
+      "formatting": [
+        {
+          "type": "link",
+          "url": "https://www.chezmoi.io/",
+          "start": 15,
+          "end": 22
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "subtype": "heading2",
+      "text": "Shrnutí série"
+    },
+    {
+      "type": "text",
+      "text": "Prošli jsme čtyři hlavní moderní CLI nástroje:"
+    },
+    {
+      "type": "list",
+      "style": "ul",
+      "items": [
+        {
+          "text": "eza – hezčí ls s git statusem",
+          "formatting": [
+            {
+              "type": "bold",
+              "start": 0,
+              "end": 3
+            },
+            {
+              "type": "code",
+              "start": 12,
+              "end": 14
+            }
+          ]
+        },
+        {
+          "text": "bat – cat se zvýrazněním syntaxe",
+          "formatting": [
+            {
+              "type": "bold",
+              "start": 0,
+              "end": 3
+            },
+            {
+              "type": "code",
+              "start": 6,
+              "end": 9
+            }
+          ]
+        },
+        {
+          "text": "fd – jednodušší a rychlejší find",
+          "formatting": [
+            {
+              "type": "bold",
+              "start": 0,
+              "end": 2
+            },
+            {
+              "type": "code",
+              "start": 28,
+              "end": 32
+            }
+          ]
+        },
+        {
+          "text": "ripgrep – nejrychlejší grep",
+          "formatting": [
+            {
+              "type": "bold",
+              "start": 0,
+              "end": 7
+            },
+            {
+              "type": "code",
+              "start": 23,
+              "end": 27
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Plus fzf jako lepidlo, které z nich udělá jeden produktivní workflow.",
+      "formatting": [
+        {
+          "type": "code",
+          "start": 5,
+          "end": 8
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Původní Unix nástroje neuklízíme – zůstávají v systému a stále je používáme ve skriptech a přes \\alias bypass. Ale interaktivně? Zpět už se nevrátíš.",
+      "formatting": [
+        {
+          "type": "code",
+          "start": 96,
+          "end": 102
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Až budeš mít další nápady na sérii (třeba zoxide, starship, atuin, delta), dej vědět – nebo je klidně napiš sám a pošli na fedi, rád je sdílím dál.",
+      "formatting": [
+        {
+          "type": "code",
+          "start": 42,
+          "end": 48
+        },
+        {
+          "type": "code",
+          "start": 50,
+          "end": 58
+        },
+        {
+          "type": "code",
+          "start": 60,
+          "end": 65
+        },
+        {
+          "type": "code",
+          "start": 67,
+          "end": 72
+        }
+      ]
+    }
+  ],
+  "source": {
+    "platform": "manual"
+  },
+  "series": "Moderní CLI",
+  "series_part": 6,
+  "mastodon_url": "https://gts.arch-linux.cz/@arch/statuses/01M3CE63ZB4MR2C2P826M08DVB"
+}
